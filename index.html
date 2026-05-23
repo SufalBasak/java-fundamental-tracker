@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java DSA Tracker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #060a10;
+            --surface: #0d1520;
+            --surface2: #111c2e;
+            --border: #1e3050;
+            --text: #c9d8ef;
+            --text-muted: #5a7a9e;
+            --accent: #00d4ff;
+            --accent2: #ff6b35;
+            --accent3: #7fff6e;
+            --accent4: #ffcc00;
+            --easy: #4ade80;
+            --medium: #fb923c;
+            --hard: #f87171;
+            --glow: 0 0 18px rgba(0, 212, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 0 0 60px;
+            background-image:
+                radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0, 212, 255, 0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 30% at 90% 80%, rgba(127, 255, 110, 0.04) 0%, transparent 60%);
+        }
+
+        /* ── HEADER ── */
+        header {
+            text-align: center;
+            padding: 52px 20px 36px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            display: block;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 24px auto 0;
+        }
+
+        .header-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 0 20px 36px;
+        }
+
+        .stat-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-chip .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .stat-chip.total .num {
+            color: var(--accent);
+        }
+
+        .stat-chip.done .num {
+            color: var(--accent3);
+        }
+
+        .stat-chip.easy .num {
+            color: var(--easy);
+        }
+
+        .stat-chip.med .num {
+            color: var(--medium);
+        }
+
+        /* ── PROGRESS ── */
+        .progress-wrap {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--surface2);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent3));
+            border-radius: 99px;
+            transition: width 0.5s cubic-bezier(.4, 0, .2, 1);
+            width: 0%;
+        }
+
+        /* ── SEARCH & FILTERS ── */
+        .controls {
+            max-width: 1080px;
+            margin: 0 auto 24px;
+            padding: 0 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px 14px 10px 38px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-box::before {
+            content: '⌕';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 212, 255, 0.06);
+        }
+
+        .filter-btn[data-f="Easy"].active {
+            border-color: var(--easy);
+            color: var(--easy);
+            background: rgba(74, 222, 128, 0.06);
+        }
+
+        .filter-btn[data-f="Medium"].active {
+            border-color: var(--medium);
+            color: var(--medium);
+            background: rgba(251, 146, 60, 0.06);
+        }
+
+        .filter-btn[data-f="Hard"].active {
+            border-color: var(--hard);
+            color: var(--hard);
+            background: rgba(248, 113, 113, 0.06);
+        }
+
+        /* ── SECTION ── */
+        .section {
+            max-width: 1080px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .section-count {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px 12px;
+        }
+
+        /* ── TABLE ── */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: var(--surface2);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(30, 48, 80, 0.6);
+            transition: background 0.15s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 212, 255, 0.04);
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        tbody tr.completed td:not(:first-child):not(:last-child) {
+            opacity: 0.45;
+        }
+
+        tbody td {
+            padding: 11px 16px;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        /* checkbox col */
+        td.cb-col {
+            width: 44px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent3);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        /* name col */
+        td.name-col {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        tbody tr.completed td.name-col {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* level badge */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.Easy {
+            background: rgba(74, 222, 128, 0.12);
+            color: var(--easy);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .badge.Medium {
+            background: rgba(251, 146, 60, 0.12);
+            color: var(--medium);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .badge.Hard {
+            background: rgba(248, 113, 113, 0.12);
+            color: var(--hard);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        /* platform badge */
+        .platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .platform.LC {
+            background: rgba(255, 161, 22, 0.1);
+            color: #ffa116;
+            border: 1px solid rgba(255, 161, 22, 0.25);
+        }
+
+        .platform.HR {
+            background: rgba(0, 234, 182, 0.1);
+            color: #00eab6;
+            border: 1px solid rgba(0, 234, 182, 0.25);
+        }
+
+        .platform.GFG {
+            background: rgba(19, 195, 87, 0.1);
+            color: #13c357;
+            border: 1px solid rgba(19, 195, 87, 0.25);
+        }
+
+        .platform.CE {
+            background: rgba(26, 111, 227, 0.1);
+            color: #1a6fe3;
+            border: 1px solid rgba(26, 111, 227, 0.25);
+        }
+
+        /* practice link */
+        .practice-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--accent);
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            text-decoration: none;
+            transition: all 0.18s;
+        }
+
+        .practice-link:hover {
+            background: rgba(0, 212, 255, 0.16);
+            border-color: var(--accent);
+            box-shadow: var(--glow);
+            transform: translateY(-1px);
+        }
+
+        .practice-link svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* No results */
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+            display: none;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 30px 20px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── MOBILE RESPONSIVE ── */
+        @media (max-width: 768px) {
+            body {
+                padding: 0 0 40px;
+            }
+
+            header {
+                padding: 36px 16px 24px;
+            }
+
+            header::after {
+                width: 150px;
+            }
+
+            h1 {
+                font-size: clamp(24px, 6vw, 36px);
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .stats-bar {
+                padding: 0 16px 24px;
+                gap: 10px;
+            }
+
+            .stat-chip {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+
+            .progress-wrap {
+                padding: 0 16px;
+                margin-bottom: 32px;
+            }
+
+            .controls {
+                padding: 0 16px;
+                margin-bottom: 20px;
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .filter-btns {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 0 16px;
+                margin-bottom: 32px;
+            }
+
+            .section-header {
+                gap: 10px;
+                margin-bottom: 12px;
+            }
+
+            .section-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .section-count {
+                font-size: 11px;
+                padding: 2px 10px;
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+                border-radius: 10px;
+            }
+
+            thead th {
+                padding: 10px 12px;
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+
+            tbody td {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            /* Hide Level column on tablet */
+            thead th:nth-child(3),
+            td:nth-child(3) {
+                display: none;
+            }
+
+            .badge {
+                padding: 2px 8px;
+                font-size: 10px;
+            }
+
+            .platform {
+                padding: 2px 8px;
+                font-size: 9px;
+            }
+
+            .practice-link {
+                padding: 4px 10px;
+                font-size: 11px;
+            }
+
+            .practice-link svg {
+                width: 10px;
+                height: 10px;
+            }
+
+            footer {
+                padding: 20px 16px 0;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0 0 30px;
+            }
+
+            header {
+                padding: 28px 12px 20px;
+            }
+
+            header::after {
+                width: 120px;
+                height: 1px;
+                margin: 16px auto 0;
+            }
+
+            .header-tag {
+                font-size: 10px;
+                letter-spacing: 2px;
+                margin-bottom: 10px;
+            }
+
+            h1 {
+                font-size: clamp(20px, 5vw, 28px);
+                line-height: 1.2;
+            }
+
+            .subtitle {
+                margin-top: 8px;
+                font-size: 11px;
+            }
+
+            .stats-bar {
+                padding: 0 12px 16px;
+                gap: 8px;
+                justify-content: space-around;
+            }
+
+            .stat-chip {
+                font-size: 10px;
+                padding: 5px 10px;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .stat-chip .num {
+                font-size: 13px;
+            }
+
+            .progress-wrap {
+                padding: 0 12px;
+                margin-bottom: 20px;
+            }
+
+            .progress-label {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            .progress-bar {
+                height: 5px;
+            }
+
+            .controls {
+                padding: 0 12px;
+                margin-bottom: 16px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filter-btns {
+                gap: 6px;
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 11px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .section {
+                padding: 0 12px;
+                margin-bottom: 24px;
+            }
+
+            .section-header {
+                gap: 8px;
+                margin-bottom: 10px;
+                flex-wrap: wrap;
+            }
+
+            .section-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 14px;
+            }
+
+            .section-count {
+                font-size: 10px;
+                padding: 2px 8px;
+                order: 3;
+                width: 100%;
+            }
+
+            /* Horizontal scroll for table on mobile */
+            .table-wrap {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                border-radius: 8px;
+            }
+
+            table {
+                min-width: 280px;
+            }
+
+            thead th {
+                padding: 8px 10px;
+                font-size: 9px;
+                letter-spacing: 0px;
+            }
+
+            tbody td {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            /* Hide Platform column on mobile */
+            thead th:nth-child(4),
+            td:nth-child(4) {
+                display: none;
+            }
+
+            /* Hide Level column on mobile */
+            thead th:nth-child(3),
+            td:nth-child(3) {
+                display: none;
+            }
+
+            td.cb-col {
+                width: 40px;
+            }
+
+            input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+            }
+
+            td.name-col {
+                font-size: 11px;
+            }
+
+            .badge {
+                padding: 2px 6px;
+                font-size: 9px;
+            }
+
+            .platform {
+                padding: 2px 6px;
+                font-size: 8px;
+            }
+
+            .practice-link {
+                padding: 4px 8px;
+                font-size: 10px;
+                gap: 4px;
+            }
+
+            .practice-link svg {
+                width: 9px;
+                height: 9px;
+            }
+
+            footer {
+                padding: 16px 12px 0;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-tag">// Java DSA Practice Tracker</div>
+        <h1>Java Fundamentals<br />Problem Set</h1>
+        <p class="subtitle">Track your progress across Basics · Numbers · Patterns · Arrays · Strings</p>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-chip total"><span class="num" id="statTotal">0</span> Total</div>
+        <div class="stat-chip done"><span class="num" id="statDone">0</span> Solved</div>
+        <div class="stat-chip easy"><span class="num" id="statEasy">0</span> Easy</div>
+        <div class="stat-chip med"><span class="num" id="statMed">0</span> Medium</div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-label">
+            <span>Overall Progress</span>
+            <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search problems..." oninput="applyFilters()" />
+        </div>
+        <div class="filter-btns">
+            <button class="filter-btn active" data-f="All" onclick="setFilter(this)">All</button>
+            <button class="filter-btn" data-f="Easy" onclick="setFilter(this)">Easy</button>
+            <button class="filter-btn" data-f="Medium" onclick="setFilter(this)">Medium</button>
+            <button class="filter-btn" data-f="Hard" onclick="setFilter(this)">Hard</button>
+            <button class="filter-btn" data-f="done" onclick="setFilter(this)">✓ Solved</button>
+            <button class="filter-btn" data-f="todo" onclick="setFilter(this)">○ To-Do</button>
+        </div>
+    </div>
+
+    <div id="sectionsRoot"></div>
+    <div class="no-results" id="noResults">No problems match your search.</div>
+
+    <footer>built for java learners browser<br>
+        Developed by Sufal </footer>
+
+    <script>
+        /* ─────────────── DATA ─────────────── */
+        const sections = [
+            {
+                id: "basics",
+                icon: "⚡",
+                color: "#00d4ff",
+                title: "Java Basics",
+                problems: [
+                    ["Even or Odd", "Easy", "HR", "https://www.hackerrank.com/challenges/java-if-else/problem"],
+                    ["Swap Two Numbers", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/swap-two-numbers3844/1"],
+                    ["Find Largest of Three", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/largest-of-three-numbers0342/1"],
+                    ["Simple Calculator", "Easy", "HR", "https://www.hackerrank.com/challenges/java-stdin-and-stdout-2/problem"],
+                    ["Temperature Converter", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/temperature-converter/1"],
+                    ["Leap Year Check", "Easy", "HR", "https://www.hackerrank.com/challenges/30-operators/problem"],
+                    ["ASCII Value of Char", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/ascii-value-of-a-character/0"],
+                    ["Largest of Two", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/largest-of-two-numbers/0"],
+                ]
+            },
+            {
+                id: "numbers",
+                icon: "🔢",
+                color: "#ffcc00",
+                title: "Number Problems",
+                problems: [
+                    ["Factorial of a Number", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/factorial5739/1"],
+                    ["Fibonacci Series", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/print-first-n-fibonacci-numbers1002/1"],
+                    ["Check Prime Number", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/prime-number2314/1"],
+                    ["Count Primes up to N", "Easy", "LC", "https://leetcode.com/problems/count-primes/"],
+                    ["Reverse a Number", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/reverse-digit0316/1"],
+                    ["Palindrome Number", "Easy", "LC", "https://leetcode.com/problems/palindrome-number/"],
+                    ["Armstrong Number", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/armstrong-numbers2727/1"],
+                    ["Sum of Digits", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/sum-of-digits-of-a-number/0"],
+                    ["Count Digits", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/count-digits5716/1"],
+                    ["GCD / HCF of Two Numbers", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/gcd-of-two-numbers3459/1"],
+                    ["LCM of Two Numbers", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/lcm-and-gcd4516/1"],
+                    ["Power Function (x^n)", "Medium", "LC", "https://leetcode.com/problems/powx-n/"],
+                    ["Square Root (floor)", "Easy", "LC", "https://leetcode.com/problems/sqrtx/"],
+                    ["Trailing Zeros in Factorial", "Medium", "LC", "https://leetcode.com/problems/factorial-trailing-zeroes/"],
+                    ["Perfect Number", "Easy", "LC", "https://leetcode.com/problems/perfect-number/"],
+                    ["Number of 1 Bits", "Easy", "LC", "https://leetcode.com/problems/number-of-1-bits/"],
+                    ["Missing Number", "Easy", "LC", "https://leetcode.com/problems/missing-number/"],
+                    ["Single Number", "Easy", "LC", "https://leetcode.com/problems/single-number/"],
+                ]
+            },
+            {
+                id: "patterns",
+                icon: "🔺",
+                color: "#ff6b35",
+                title: "Pattern Printing",
+                problems: [
+                    ["Right Triangle Star", "Easy", "HR", "https://www.hackerrank.com/challenges/java-loops-i/problem"],
+                    ["Inverted Right Triangle", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/triangle-pattern/0"],
+                    ["Pyramid Star Pattern", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/pyramid-pattern/0"],
+                    ["Diamond Pattern", "Medium", "GFG", "https://www.geeksforgeeks.org/problems/diamond-pattern/0"],
+                    ["Number Triangle", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/number-triangle/0"],
+                    ["Floyd's Triangle", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/floyds-triangle/0"],
+                    ["Pascal's Triangle", "Medium", "LC", "https://leetcode.com/problems/pascals-triangle/"],
+                    ["Pascal's Triangle Row", "Easy", "LC", "https://leetcode.com/problems/pascals-triangle-ii/"],
+                    ["Butterfly Pattern", "Medium", "GFG", "https://www.geeksforgeeks.org/problems/butterfly-pattern/0"],
+                    ["Hollow Rectangle", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/hollow-rectangle-pattern/0"],
+                    ["Printing Pattern (Numbers)", "Medium", "HR", "https://www.hackerrank.com/challenges/printing-pattern-2/problem"],
+                    ["Z Pattern", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/z-pattern/0"],
+                    ["X Pattern", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/x-pattern/0"],
+                    ["Alphabet Triangle", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/alphabet-triangle/0"],
+                    ["Spiral Matrix", "Medium", "LC", "https://leetcode.com/problems/spiral-matrix/"],
+                ]
+            },
+            {
+                id: "strings",
+                icon: "🔤",
+                color: "#7fff6e",
+                title: "String Problems",
+                problems: [
+                    ["Reverse a String", "Easy", "LC", "https://leetcode.com/problems/reverse-string/"],
+                    ["Valid Palindrome", "Easy", "LC", "https://leetcode.com/problems/valid-palindrome/"],
+                    ["Valid Anagram", "Easy", "LC", "https://leetcode.com/problems/valid-anagram/"],
+                    ["Group Anagrams", "Medium", "LC", "https://leetcode.com/problems/group-anagrams/"],
+                    ["Longest Common Prefix", "Easy", "LC", "https://leetcode.com/problems/longest-common-prefix/"],
+                    ["First Unique Character", "Easy", "LC", "https://leetcode.com/problems/first-unique-character-in-a-string/"],
+                    ["Count Vowels & Consonants", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/count-vowels-and-consonants/0"],
+                    ["Caesar Cipher", "Easy", "HR", "https://www.hackerrank.com/challenges/caesar-cipher-1/problem"],
+                    ["String Compression", "Medium", "LC", "https://leetcode.com/problems/string-compression/"],
+                    ["Longest Substring No Repeat", "Medium", "LC", "https://leetcode.com/problems/longest-substring-without-repeating-characters/"],
+                    ["Valid Parentheses", "Easy", "LC", "https://leetcode.com/problems/valid-parentheses/"],
+                    ["Reverse Words in String", "Medium", "LC", "https://leetcode.com/problems/reverse-words-in-a-string/"],
+                ]
+            },
+            {
+                id: "arrays",
+                icon: "📦",
+                color: "#b47eff",
+                title: "Array Problems",
+                problems: [
+                    ["Two Sum", "Easy", "LC", "https://leetcode.com/problems/two-sum/"],
+                    ["Linear Search", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/who-will-win-1587115621/1"],
+                    ["Binary Search", "Easy", "LC", "https://leetcode.com/problems/binary-search/"],
+                    ["Remove Duplicates (Sorted)", "Easy", "LC", "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"],
+                    ["Rotate Array", "Medium", "LC", "https://leetcode.com/problems/rotate-array/"],
+                    ["Maximum Subarray (Kadane's)", "Medium", "LC", "https://leetcode.com/problems/maximum-subarray/"],
+                    ["Transpose Matrix", "Easy", "LC", "https://leetcode.com/problems/transpose-matrix/"],
+                    ["Best Time to Buy Stock", "Easy", "LC", "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"],
+                    ["Merge Sorted Arrays", "Easy", "LC", "https://leetcode.com/problems/merge-sorted-array/"],
+                    ["Find Minimum in Rotated Array", "Medium", "LC", "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"],
+                    ["Product Except Self", "Medium", "LC", "https://leetcode.com/problems/product-of-array-except-self/"],
+                    ["Move Zeroes", "Easy", "LC", "https://leetcode.com/problems/move-zeroes/"],
+                    ["Bubble Sort", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/bubble-sort/1"],
+                    ["Selection Sort", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/selection-sort/1"],
+                    ["Insertion Sort", "Easy", "GFG", "https://www.geeksforgeeks.org/problems/insertion-sort/1"],
+                ]
+            }
+        ];
+
+        /* ─── Platform display info ─── */
+        const platformInfo = {
+            LC: { name: "LeetCode", cls: "LC" },
+            HR: { name: "HackerRank", cls: "HR" },
+            GFG: { name: "GeeksforGeeks", cls: "GFG" },
+            CE: { name: "Codeforces", cls: "CE" },
+        };
+
+        /* ─── Global state ─── */
+        let currentFilter = "All";
+
+        /* ─── Build DOM ─── */
+        function buildSections() {
+            const root = document.getElementById("sectionsRoot");
+            sections.forEach(sec => {
+                const div = document.createElement("div");
+                div.className = "section";
+                div.id = "sec-" + sec.id;
+
+                // header
+                const hdr = document.createElement("div");
+                hdr.className = "section-header";
+                hdr.innerHTML = `
+      <div class="section-icon" style="background:${sec.color}1a;border:1px solid ${sec.color}40">${sec.icon}</div>
+      <span class="section-title" style="color:${sec.color}">${sec.title}</span>
+      <span class="section-count" id="cnt-${sec.id}">${sec.problems.length} problems</span>
+    `;
+                div.appendChild(hdr);
+
+                // table
+                const wrap = document.createElement("div");
+                wrap.className = "table-wrap";
+                const tbl = document.createElement("table");
+                tbl.innerHTML = `<thead><tr>
+      <th style="width:44px"></th>
+      <th>Problem</th>
+      <th style="width:90px">Level</th>
+      <th style="width:130px">Platform</th>
+      <th style="width:120px">Practice</th>
+    </tr></thead>`;
+                const tbody = document.createElement("tbody");
+                tbody.id = "tb-" + sec.id;
+
+                sec.problems.forEach((p, i) => {
+                    const key = `${sec.id}_${i}`;
+                    const checked = localStorage.getItem(key) === "1";
+                    const pl = platformInfo[p[2]] || { name: p[2], cls: "LC" };
+                    const tr = document.createElement("tr");
+                    tr.dataset.name = p[0].toLowerCase();
+                    tr.dataset.level = p[1];
+                    tr.dataset.key = key;
+                    if (checked) tr.classList.add("completed");
+                    tr.innerHTML = `
+        <td class="cb-col">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggle(this,'${key}')"/>
+        </td>
+        <td class="name-col">${p[0]}</td>
+        <td><span class="badge ${p[1]}">${p[1]}</span></td>
+        <td><span class="platform ${pl.cls}">${pl.name}</span></td>
+        <td>
+          <a class="practice-link" href="${p[3]}" target="_blank" rel="noopener">
+            Solve
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 6h9M6 2l4 4-4 4"/>
+            </svg>
+          </a>
+        </td>
+      `;
+                    tbody.appendChild(tr);
+                });
+
+                tbl.appendChild(tbody);
+                wrap.appendChild(tbl);
+                div.appendChild(wrap);
+                root.appendChild(div);
+            });
+        }
+
+        /* ─── Toggle completion ─── */
+        function toggle(cb, key) {
+            const tr = cb.closest("tr");
+            if (cb.checked) tr.classList.add("completed");
+            else tr.classList.remove("completed");
+            localStorage.setItem(key, cb.checked ? "1" : "0");
+            updateStats();
+        }
+
+        /* ─── Stats ─── */
+        function updateStats() {
+            const allRows = document.querySelectorAll("tbody tr");
+            const total = allRows.length;
+            const done = [...allRows].filter(r => r.querySelector("input").checked).length;
+            const easy = [...allRows].filter(r => r.dataset.level === "Easy").length;
+            const medium = [...allRows].filter(r => r.dataset.level === "Medium").length;
+
+            document.getElementById("statTotal").textContent = total;
+            document.getElementById("statDone").textContent = done;
+            document.getElementById("statEasy").textContent = easy;
+            document.getElementById("statMed").textContent = medium;
+
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById("progressPct").textContent = pct + "%";
+            document.getElementById("progressFill").style.width = pct + "%";
+
+            // per-section counts
+            sections.forEach(sec => {
+                const rows = document.querySelectorAll(`#tb-${sec.id} tr`);
+                document.getElementById("cnt-" + sec.id).textContent = rows.length + " problems";
+            });
+        }
+
+        /* ─── Filters ─── */
+        function setFilter(btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.f;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const q = document.getElementById("searchInput").value.toLowerCase().trim();
+            const cf = currentFilter;
+            let anyVisible = false;
+
+            document.querySelectorAll("tbody tr").forEach(tr => {
+                const nameMatch = !q || tr.dataset.name.includes(q);
+                const levelMatch = cf === "All" ? true
+                    : cf === "done" ? tr.querySelector("input").checked
+                        : cf === "todo" ? !tr.querySelector("input").checked
+                            : tr.dataset.level === cf;
+                const show = nameMatch && levelMatch;
+                tr.classList.toggle("hidden", !show);
+                if (show) anyVisible = true;
+            });
+
+            document.getElementById("noResults").style.display = anyVisible ? "none" : "block";
+        }
+
+        /* ─── Init ─── */
+        buildSections();
+        updateStats();
+    </script>
+</body>
+
+</html>
